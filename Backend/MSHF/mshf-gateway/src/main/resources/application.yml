@@ -1,0 +1,58 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: gateway-serve
+  cloud:
+    nacos:
+      server-addr: 192.168.49.9:8848
+    gateway:
+      # 【核心新增】开启httpclient wiretap，打印出站http原始请求头，排查header透传
+      httpclient:
+        wiretap: true
+      routes:
+        # 用户服务
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/user/user/**,/admin/employee/**,/upload/upload
+        # 菜品服务
+        - id: dish-service
+          uri: lb://dish-service
+          predicates:
+            - Path=/dish/**,/category/**,/cart/**,/setmeal/**
+        # 订单服务
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/order/**,/pay/**,/ws/**,/coupon/**
+        # ai服务
+        - id: ai-service
+          uri: lb://ai-service
+          predicates:
+            - Path=/Ai/**
+hm:
+  jwt:
+    location: classpath:mshf.jks
+    alias: mshf
+    password: mshf123
+    tokenTTL: 30m
+  auth:
+    excludePaths:
+      - /admin/employee/login
+      - /user/user/login
+      - /admin/employee/regist
+      - /category/list
+      - /dish/**
+      - /ws/**
+      - /order/Providetestdubbo
+      - /upload/**
+      - /user/user/test
+      - /pay/test
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    # 重点：wiretap的原始报文日志由这个包输出，用来查看发往下游的header
+    reactor.netty.http.client: DEBUG
+    # 下面这个不要开全量reactor.netty，日志会爆炸，只开http.client就够排查header
+    # reactor.netty: DEBUG

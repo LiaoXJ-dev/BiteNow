@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ttj.order.coupon.mapper.CouponMapper">
+
+    <select id="selectCouponList" resultType="com.ttj.dubbo.domain.coupon.vo.CouponVO">
+        SELECT
+            c.id,
+            c.shop_id shopId,
+            c.title,
+            c.sub_title subTitle,
+            c.rules,
+            c.discount_value discountValue,
+            c.min_amount minAmount,
+            c.type,
+            c.stock,
+            c.status,
+            s.begin_time beginTime,
+            s.end_time endTime
+        FROM tb_coupon c
+                 LEFT JOIN tb_coupon_seckill s ON c.id = s.coupon_id
+        WHERE c.status = 1
+        ORDER BY c.type ASC, c.id ASC
+    </select>
+
+</mapper>

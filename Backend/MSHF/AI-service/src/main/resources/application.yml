@@ -1,0 +1,54 @@
+server:
+  port: 8088
+
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: http://localhost:11434
+      model-name: qwen2.5:7b
+      log-requests: true
+      log-responses: true
+      timeout: PT600S
+      temperature: 0.7
+    streaming-chat-model:
+      base-url: http://localhost:11434
+      model-name: qwen2.5:7b
+      log-requests: true
+      log-responses: true
+      timeout: 600s
+    embedding-model:
+      base-url: http://localhost:11434
+      model-name: nomic-embed-text
+
+pinecone:
+  api-key: pcsk_dK2sF_KQKugD5jAeFfhtSz4qzdimcd41XofdKXz4PTdnWHBbBtNr9q9HEztJZ1r19hcTb
+
+spring:
+  application:
+    name: ai-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.0.102:8848
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/chat_memory_db
+  datasource:
+    url: jdbc:mysql://localhost:3306/sky_take_out?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+dubbo:
+  application:
+    name: provider-ai
+    register-mode: instance # 应用级 + 接口级同时注册
+  protocol:
+    name: dubbo
+    port: 20877
+  registry:
+    address: nacos://192.168.0.102:8848

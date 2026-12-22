@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ttj.dish.setMeal.mapper.SetMealDishMapper">
+
+    <insert id="insertBatchSomeColumn">
+        INSERT INTO set_meal_dish (set_meal_id, dish_id, name, price, copies)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.setMealId}, #{item.dishId}, #{item.name}, #{item.price}, #{item.copies})
+        </foreach>
+    </insert>
+
+</mapper>

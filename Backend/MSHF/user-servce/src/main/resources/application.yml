@@ -1,0 +1,62 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: user-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${sky.datasource.host}:8848
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${sky.datasource.driver-class-name}
+      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${sky.datasource.username}
+      password: ${sky.datasource.password}
+
+mybatis:
+  #mapper配置文件(扫描xml配置文件的地方)
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.sky.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+
+sky:
+  wechat:
+    appid: ${sky.wechat.appid}
+    secret: ${sky.wechat.secret}
+
+
+hm:
+  jwt:
+    location: classpath:mshf.jks
+    alias: mshf
+    password: mshf123
+    tokenTTL: 36500d
+
+
+dubbo:
+  metadata-report:
+    report-definition: false
+  application:
+    name: provider-user
+    register-mode: interface # 应用级 + 接口级同时注册
+  protocol:
+    name: dubbo
+    port: 20883
+  registry:
+    address: nacos://${sky.datasource.host}:8848
+

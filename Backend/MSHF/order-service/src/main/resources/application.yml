@@ -1,0 +1,53 @@
+server:
+  port: 8091
+spring:
+  application:
+    name: order-service
+  rabbitmq:
+    host: ${sky.datasource.host}  #设置端口
+    port: 5672
+    virtual-host: lxj
+    username: mshf
+    password: 123456
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${sky.datasource.host}  #设置端口
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${sky.datasource.driver-class-name}
+      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${sky.datasource.username}
+      password: ${sky.datasource.password}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ttj.order.domain
+
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+
+
+dubbo:
+  application:
+    name: provider-order
+    register-mode: interface # 应用级 + 接口级同时注册
+  protocol:
+    name: dubbo
+    port: 20882
+  registry:
+    address: nacos://${sky.datasource.host}:8848    #设置端口
+mybatis-plus:
+  type-handlers-package: com.ttj.order.util
