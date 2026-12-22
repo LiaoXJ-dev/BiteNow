@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "orderItem": "/components/orderitem/orderitem"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

@@ -1,0 +1,13 @@
+<view class="car-item">
+
+  <image class="dish-img" src="{{image}}" mode="aspectFill"></image>
+  <view class="info">
+    <view class="dish-name">{{name}}</view>
+    <view class="dish-price">¥{{price}}</view>
+  </view>
+  <view class="stepper">
+    <view class="step-btn" bindtap="changeNum" data-type="minus">-</view>
+    <view class="step-val">{{num}}</view>
+    <view class="step-btn" bindtap="changeNum" data-type="plus">+</view>
+  </view>
+</view>

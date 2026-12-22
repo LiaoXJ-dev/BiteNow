@@ -1,0 +1,44 @@
+<view class="order-card">
+  <view class="card-header">
+    <view>订单号：{{orderInfo.number}}</view>
+    <view class="text">
+       <view class="shop-name">
+        <text class="shop-icon">🍴</text>
+        <text>塔斯汀中国汉堡</text>
+       </view>          
+
+
+       <view wx:if="{{orderInfo.status ===1 }}"> 
+        <view style="color: rgb(255, 48, 48);font-weight: 500;"  class="status-tag ">待接单</view>
+       </view>
+       <view wx:if="{{orderInfo.status ===2}}"> 
+        <view style="color: rgb(255, 48, 48);font-weight: 500;"  class="status-tag">待配送</view>
+       </view>
+       <view wx:if="{{orderInfo.status ===3}}"> 
+        <view style="color: rgb(40, 207, 25);font-weight: 600;" class="status-tag">已送达</view>
+       </view>
+    </view>
+  </view>
+   
+  <!-- 商品主体 -->      
+  <view class="order-time">下单时间:{{orderInfo.orderTime}}</view>
+
+ <view  wx:for="{{orderInfo.dishList}}">
+  <view class="goods-row">
+    <image class="goods-img" src="{{item.image}}" mode="aspectFill"></image>
+    <view>{{item.name}} x {{item.num}}</view>
+    <view class="goods-info">
+    </view>  
+    <view class="price">$ {{orderInfo.amount}}</view>
+  </view>
+ </view>
+  
+  <!-- 底部按钮区 -->
+  <view class="btn-row">
+    <view class="btn-wrap">
+      <button class="btn-normal">领神券</button>
+      <button class="btn-normal"></button>
+      <button class="btn-primary">再来一单</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,86 @@
+<view class="container">
+  <view class="context">
+    <!-- 菜品大图 -->
+    <view class="img-wrap">
+      <image src="{{dish.image}}" mode="aspectFill" bindtap="previewImg"></image>
+    </view>
+
+    <!-- 菜品基础信息 -->
+    <view class="info-card">
+      <view class="name">{{dish.name}}</view>
+      <view class="price">￥{{dish.price}}</view>
+
+      <view class="info-list">
+        <view class="row">
+          <text class="label">分类ID：</text>
+          <text class="value">{{dish.category_id}}</text>
+        </view>
+
+        <view class="row">
+          <text class="label">状态：</text>
+          <text class="value status {{dish.status == 1 ? 'on' : 'off'}}">
+            {{dish.status == 1 ? '在售' : '已下架'}}
+          </text>
+        </view>
+
+        <view class="row">
+          <text class="label">创建时间：</text>
+          <text class="value">{{dish.create_time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数量选择 -->
+    <view class="num-card">
+      <text class="label">购买数量</text>
+      <view class="num-box">
+        <button bindtap="minus" disabled="{{num <= 1}}">-</button>
+        <text>{{num}}</text>
+        <button bindtap="plus">+</button>
+      </view>
+    </view>
+
+    <!-- 黑马点评风格优惠券区域（2张） -->
+    <view class="coupon-wrap">
+      <view class="coupon-title">可用优惠券</view>
+      <!-- 优惠券1 -->
+      <view class="coupon-item">
+        <view class="coupon-left">
+          <text class="coupon-symbol">¥</text>
+          <text class="coupon-value">100</text>
+        </view>
+        <view class="coupon-line"></view>
+        <view class="coupon-right">
+          <view class="coupon-name">无门槛券</view>
+          <view class="coupon-time">有效期：2026-12-31</view>
+        </view>
+        <view>
+          <!-- 改这里：bindtap只写方法名，data-couponid传参数 -->
+          <view class="coupon-btn" bindtap="getCoupon" data-couponid="1">限时秒杀</view>
+          <view>剩余<span style="color: red;">100</span>张</view>
+        </view>
+      </view>
+      <!-- 优惠券2 -->
+      <view class="coupon-item">
+        <view class="coupon-left">
+          <text class="coupon-symbol">¥</text>
+          <text class="coupon-value">20</text>
+        </view>
+        <view class="coupon-line"></view>  
+        <view class="coupon-right">
+          <view class="coupon-name">大额专享券</view>
+          <view class="coupon-rule">满100元可用</view>
+          <view class="coupon-time">有效期：2026-12-31</view>
+        </view>
+        <!-- 改这里 -->
+        <view class="coupon-btn" bindtap="getCoupon" data-couponid="2">领取</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer-bar">
+    <button class="cart-btn" bindtap="addCart">加入购物车</button>
+    <button class="buy-btn" bindtap="buyNow">立即下单</button>
+  </view>
+</view>

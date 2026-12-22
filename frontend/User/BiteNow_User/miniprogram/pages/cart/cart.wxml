@@ -1,0 +1,50 @@
+<view class="page-wrap">
+  <view class="head">购物车</view>
+
+  <view class="list">
+    <view class="item" wx:for="{{cartList}}" wx:key="id">
+      <!-- 复选框 -->
+      <view class="check-wrap" bindtap="onCheckChange" data-id="{{item.id}}">
+        <checkbox
+          class="item-check"
+          value="{{item.id}}"
+          checked="{{item.checked}}"
+        />
+      </view>
+      <!-- 商品信息 -->
+      <view class="goods">
+        <image class="img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="info">
+          <view class="name">{{item.name}}</view>
+          <view class="price">¥{{item.price}}</view>
+        </view>
+        <!-- 数量 -->
+        <view class="num-box">
+          <view class="btn-minus" bindtap="onNumChange" data-id="{{item.id}}" data-type="minus">-</view>
+          <view class="num">{{item.num}}</view>
+          <view class="btn-plus" bindtap="onNumChange" data-id="{{item.id}}" data-type="plus">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部栏 -->
+  <view class="bottom-bar">
+    <view class="select-all" bindtap="toggleAll">
+      <checkbox value="all" checked="{{ selectAll }}" />
+      <text>全选</text>
+    </view>
+
+    <view class="total">合计：¥{{ totalPrice }}</view>
+
+    <view
+      wx:if="{{ hasChecked }}"
+      class="batch-del"
+      bindtap="deleteSelected"
+    >
+      删除
+    </view>
+
+    <view class="settle" bindtap="goSettle">去结算</view>
+  </view>
+</view>

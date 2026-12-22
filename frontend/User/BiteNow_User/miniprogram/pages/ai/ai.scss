@@ -1,0 +1,132 @@
+page {
+  background-color: #fff8ec;
+}
+.box {
+  background-color: #fff8ec;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部渐变导航栏 */
+.head {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 20rpx;
+  background: linear-gradient(135deg, #ffe9cc, #ffddbb);
+  position: relative;
+}
+.back-btn {
+  font-size: 36rpx;
+  color: #444;
+  margin-right: 16rpx;
+}
+.avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+}
+.title {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 聊天区域 */
+.chat-wrap {
+  flex: 1;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+.msg-item {
+  margin-bottom: 28rpx;
+}
+.time-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin: 20rpx 0;
+}
+.msg {
+  display: flex;
+  align-items: flex-start;
+}
+.ai-msg {
+  justify-content: flex-start;
+}
+.user-msg {
+  justify-content: flex-end;
+}
+.msg-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.user-avatar {
+  margin-left: 16rpx;
+}
+.msg-avatar:not(.user-avatar) {
+  margin-right: 16rpx;
+}
+
+.bubble {
+  max-width: 60vw;
+  padding: 22rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 30rpx;
+  line-height: 1.55;
+}
+/* AI 气泡：浅奶油米色 */
+.ai-bubble {
+  background-color: #fff0dd;
+  color: #333;
+  border-top-left-radius: 8rpx;
+}
+/* 用户气泡：暖橙色，和样图一致 */
+.user-bubble {
+  background-color: #ffd6ad;
+  color: #333;
+  border-top-right-radius: 8rpx;
+}
+
+/* 底部输入栏 */
+.input-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: #ffffff;
+  gap: 16rpx;
+  box-sizing: border-box;
+}
+.add-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #f3f3f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #666;
+}
+.chat-input {
+  flex: 1;
+  height: 76rpx;
+  background-color: #f7f7f7;
+  border-radius: 40rpx;
+  padding: 0 28rpx;
+  font-size: 30rpx;
+}
+.send-btn {
+  width: 130rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #ffc37e, #ffb266);
+  color: white;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+}

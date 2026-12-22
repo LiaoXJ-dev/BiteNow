@@ -1,0 +1,65 @@
+page{
+  height: 100%;
+  width: 100%;
+}
+.box{
+  width: 100vw;
+  height: 100vh;  
+  background-color: rgb(255, 255, 255);
+}
+.shop-header {
+  margin: 20rpx 0;
+  padding: 28rpx 32rpx;
+  background: linear-gradient(135deg, #fefefe 0%, #b9edc8 100%);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(76, 140, 90, 0.08);
+}
+
+.shop-avatar {
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 50%;
+  border: 4rpx solid #ffffff;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  margin-right: 24rpx;
+}
+
+.shop-info {
+  flex: 1;
+}
+
+.shop-name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #222222;
+  margin-bottom: 6rpx;
+}
+
+.shop-desc {
+  font-size: 24rpx;
+  color: #56b869;
+}
+
+
+/* 菜品占位，你删掉换成自己的菜品grid */
+.food-list {
+  padding: 0 24rpx;
+}
+
+.body{          
+  height: 75vh;  
+  width: 100vw;
+}
+
+.header-top{
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;   
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+.top-right{
+  gap: 10rpx;
+}

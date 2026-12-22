@@ -1,0 +1,17 @@
+<view class="box">
+<!-- 顶部店铺头部卡片 -->
+<view class="shop-header">
+  <image class="shop-avatar" src="http://localhost:8082/upload/ttj.jpg" mode="aspectFill"></image>
+  <view class="shop-info">
+    <view class="shop-name">青禾食序</view>
+    <view class="shop-desc">轻食减脂 · 健康餐食</view>
+  </view>
+  <!-- 可选：右侧按钮，需要可以打开 -->
+  <!-- <view class="shop-btn">进店</view> -->
+</view>    
+  <view class="body">
+      <view>
+        <entrance  cate-list="{{categoryList}}" ></entrance>
+      </view>
+  </view>   
+</view>
