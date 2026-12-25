@@ -1,9 +1,0 @@
-<view class="box">
-  <orderItem 
-    class="list"
-    wx:for="{{orderList}}"
-    wx:for-item="itemData" 
-    orderInfo="{{itemData}}"   
-    wx:key="id">
-  </orderItem>
-</view>
