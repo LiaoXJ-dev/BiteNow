@@ -5,7 +5,7 @@ spring:
     name: gateway-serve
   cloud:
     nacos:
-      server-addr: 192.168.49.9:8848
+      server-addr: 192.168.43.18:8848
     gateway:
       # 【核心新增】开启httpclient wiretap，打印出站http原始请求头，排查header透传
       httpclient:
@@ -25,7 +25,7 @@ spring:
         - id: order-service
           uri: lb://order-service
           predicates:
-            - Path=/order/**,/pay/**,/ws/**,/coupon/**
+            - Path=/order/**,/pay/**,/ws/**,/coupon/**,/api/v1/coupon/**
         # ai服务
         - id: ai-service
           uri: lb://ai-service

@@ -59,4 +59,6 @@ dubbo:
     port: 20883
   registry:
     address: nacos://${sky.datasource.host}:8848
+  provider:
+    filter: -exception
 

@@ -33,12 +33,15 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
     public Long seckillCoupon(Long couponId, Long userId) {
         // 1. 查询优惠券
         Coupon coupon = getById(couponId);
+
+
         if (coupon == null || coupon.getStatus() != 1) {
             throw new RuntimeException("优惠券不存在或已下架");
         }
 
         // 2. 秒杀券：乐观锁扣库存
-        if (coupon.getType() == 2) {
+        if (coupon.getType() == 1) {
+            System.out.println("我的coupon"+coupon);
             int row = baseMapper.deductStock(couponId);
             if (row == 0) {
                 // 库存不足
@@ -50,6 +53,7 @@ public class CouponServiceImpl extends ServiceImpl<CouponMapper, Coupon> impleme
         userCoupon.setUserId(userId);
         userCoupon.setCouponId(couponId);
         userCoupon.setStatus(0);
+        System.out.println("我的用户优惠劵"+userCoupon.toString());
         try {
             userCouponMapper.insert(userCoupon);
         } catch (DuplicateKeyException e) {

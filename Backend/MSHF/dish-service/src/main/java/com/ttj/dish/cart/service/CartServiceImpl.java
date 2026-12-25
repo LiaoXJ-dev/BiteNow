@@ -67,7 +67,10 @@ public class CartServiceImpl extends ServiceImpl<CatMapper, Cart> implements Car
     @Override
     public void addCart(Cartdto cartdto) {
         //  先查询，如果没有，就全部加进去，如果有，就只改数量
-        Cart cart = catMapper.queryByName(cartdto.getName());
+        System.out.println("cartDto"+cartdto.getId()+cartdto);
+        Long userId = UserContext.getUser();
+        cartdto.setUserId(userId);
+        Cart cart = catMapper.selectByUserIdAndDishId(userId, cartdto.getId());
         System.out.println(cart + "查询的结果");
         cartdto.setUserId(UserContext.getUser());
         if (cart == null) {
@@ -106,7 +109,6 @@ public class CartServiceImpl extends ServiceImpl<CatMapper, Cart> implements Car
     @Override
     public CartSummaryVo getCount() {
         Long userId = UserContext.getUser();
-        System.out.println(userId + "我的userid+！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！");
         CartSummaryVo cartSummary = catMapper.getCount(userId);
         return cartSummary;
     }

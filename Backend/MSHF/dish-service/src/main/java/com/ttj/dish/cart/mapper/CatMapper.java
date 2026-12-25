@@ -24,7 +24,7 @@ public interface CatMapper extends BaseMapper<Cart> {
 
 
     @Insert("insert into cart(user_id,num,name,price,image,dish_id,create_time,update_time) " +
-            "values(#{userId},1,#{name},#{price},#{image},#{id},now(),now()) ")
+            "values(#{userId},#{num},#{name},#{price},#{image},#{id},now(),now()) ")
     void addCart(Cartdto categoryDTO);
 
 
@@ -53,6 +53,10 @@ public interface CatMapper extends BaseMapper<Cart> {
                 "</script>")
         List<Cart> selectByDishIds(@Param("userId") Long userId,
                                    @Param("dishIdList") List<Long> dishIdList);
+
+
+    Cart selectByUserIdAndDishId(@Param("userId") Long userId,
+                                 @Param("dishId") Long dishId);
 
 
 }

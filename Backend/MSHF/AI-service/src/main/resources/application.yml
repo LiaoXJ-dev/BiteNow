@@ -29,7 +29,7 @@ spring:
   cloud:
     nacos:
       discovery:
-        server-addr: 192.168.0.102:8848
+        server-addr: 192.168.43.18:8848
   data:
     mongodb:
       uri: mongodb://localhost:27017/chat_memory_db
@@ -51,4 +51,4 @@ dubbo:
     name: dubbo
     port: 20877
   registry:
-    address: nacos://192.168.0.102:8848
+    address: nacos://192.168.43.18:8848

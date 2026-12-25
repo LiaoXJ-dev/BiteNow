@@ -62,7 +62,6 @@ public class CartController {
         @Operation(summary = "获取购物车数量")
         public Result getCount(){
             CartSummaryVo cartSummaryVo =     cartService.getCount();
-            System.out.println("到这里了我的summary"+cartSummaryVo);
          return Result.success(cartSummaryVo);
         }
 
