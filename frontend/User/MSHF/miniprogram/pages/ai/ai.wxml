@@ -1,0 +1,39 @@
+<view class="box">
+  <!-- 顶部头部（带返回箭头 + 渐变） -->
+  <view class="head">
+    <view class="back-btn" bindtap="goBack">
+      <text>&lt;</text>
+    </view>
+    <image src="../../static/ai.png" class="avatar"></image>
+    <text class="title">小青</text>
+  </view>
+
+  <!-- 聊天滚动区域 -->
+  <scroll-view class="chat-wrap" scroll-y scroll-into-view="{{scrollId}}">
+    <view wx:for="{{msgList}}" wx:key="id" id="msg-{{item.id}}" class="msg-item">
+      <!-- 时间分割线 -->
+      <view wx:if="{{item.showTime}}" class="time-tip">{{item.timeText}}</view>
+
+      <!-- AI 的消息：靠左 -->
+      <view wx:if="{{item.type === 'ai'}}" class="msg ai-msg">
+        <image src="../../static/ai.png" class="msg-avatar"></image>
+        <view class="bubble ai-bubble">{{item.content}}</view>
+      </view>
+
+      <!-- 用户消息：靠右，带用户头像 -->
+      <view wx:else class="msg user-msg">
+        <view class="bubble user-bubble">{{item.content}}</view>
+        <image src="../../static/user.png" class="msg-avatar user-avatar"></image>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入栏：加号 + 输入框 + 橙色发送 -->
+  <view class="input-bar">
+    <view class="add-icon">
+      <text>+</text>
+    </view>
+    <input class="chat-input" placeholder="请发送你想要的需求" bindinput="onInput" value="{{inputVal}}" confirm-type="send" bindconfirm="sendMsg"/>
+    <view class="send-btn" bindtap="sendMsg">发送</view>
+  </view>
+</view>

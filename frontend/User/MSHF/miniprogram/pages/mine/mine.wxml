@@ -1,0 +1,49 @@
+<view class="box">
+  <!-- 用户信息栏 -->
+  <view class="myInfo" bindtap="login">
+    <view class="avatar-wrap">
+      <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+    </view>
+    <view class="info-text">
+      <view wx:if="{{userInfo.name}}">{{userInfo.name}}</view>
+      <view wx:else>未登录</view>
+    </view>
+    <view class="arrow">></view>
+  </view>
+
+  <!-- 钱包卡片 -->
+  <view class="header">
+    <view class="wallet-left">
+      <image class="wallet-icon" src="../../static/wallet.png" mode="aspectFit" />
+      <text class="wallet-label">钱包</text>
+    </view>
+    <view class="money">$ {{userInfo.money}}.00</view>
+    <view>充值</view>
+  </view>
+
+  <!-- 订单模块 -->
+  <view class="order">
+    <view class="order-title-wrap">
+      <view class="order-title">订单</view>
+      <view class="order-more" bindtap="orderList">全部订单 ></view>
+    </view>
+    <view class="item">
+      <view class="item-box" bindtap="orderList">
+        <image src="../../static/order.png" mode="aspectFit"></image>
+        <text>全部订单</text>
+      </view>
+      <view class="item-box">
+        <image src="../../static/receive.png" mode="aspectFit"></image>
+        <text>待收货</text>
+      </view>
+      <view class="item-box">
+        <image src="../../static/remark.png" mode="aspectFit"></image>
+        <text>待评价</text>
+      </view>
+      <view class="item-box">
+        <image src="../../static/TuiQ.png" mode="aspectFit"></image>
+        <text>退款售后</text>
+      </view>
+    </view>
+  </view>
+</view>

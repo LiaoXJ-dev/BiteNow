@@ -1,0 +1,32 @@
+<view class="box" style="display: flex;width: 90%;">
+  <image style="height:80px;width:90px;border-radius: 20px;margin-right: 10px;" src="{{image}}"></image>
+  <view class="text">
+    <view style="width: 100px;" class="goods-name">{{name}}</view>
+    <view class="goods-price">￥{{price}}</view>
+  </view> 
+  <view style="display: flex;justify-content: end;align-items: flex-end;">
+    <button 
+  style="
+  color: rgb(251, 251, 251);
+    width: 30px;
+    height: 30px;
+    border-radius: 30%;
+    background-color: rgb(255, 131, 131);
+    padding: 0;
+    margin: 0; 
+    margin-top: 18px; 
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+  "
+  bindtap="add"
+  data-id="{{goodsId}}"
+  data-name="{{name}}"
+  data-price="{{price}}"
+  data-image="{{image}}"
+>+</button>
+
+  </view>
+</view>

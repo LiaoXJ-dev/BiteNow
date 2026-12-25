@@ -1,0 +1,58 @@
+<view class="container">
+  <!-- 收货地址 -->
+  <view class="address-card">
+    <view class="addr-title">收货地址</view>
+    <view class="addr-info">
+      <view class="name-phone">
+        <text class="name">廖先生</text>
+        <text class="phone">19918251057</text>
+      </view>
+      <view class="addr-text">湖南省永州市双牌县茶林镇探花村土菜馆</view>
+    </view>
+  </view>
+
+  <!-- 商品卡片 -->
+  <view class="goods-card" wx:for="{{dishList}}" wx:key="id">
+    <view class="goods-title">商品信息</view>
+    <view class="goods-item">
+      <image class="goods-img" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="goods-right">
+        <view class="goods-name">{{item.name}}</view>
+        <view class="goods-price-row">
+          <text class="price">¥{{item.price}}</text>
+          <text class="num">× {{item.num}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 金额汇总 -->
+  <view class="total-card">
+    <view class="row">
+      <text>商品小计</text>
+      <text>¥{{subTotal|| 0}}</text>
+    </view>
+    <view class="row">
+      <text>配送费</text>
+      <text>¥{{deliveryFee || 0}}</text>
+    </view>
+    <view class="row total-row">
+      <text>实付金额</text>
+      <text class="total-price">¥{{Orderdetail.price}}</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="remark-card">
+    <input placeholder="选填：备注口味、需求" bindinput="onRemarkInput" value="{{remark}}"/>
+  </view>
+
+  <!-- 底部提交栏 -->
+  <view class="bottom-bar"> 
+    <view class="bottom-left">
+      <text>实付：</text>
+      <text class="big-price">¥{{Orderdetail.price}}</text>
+    </view>
+    <button class="submit-btn" bindtap="goPay">提交订单</button>
+  </view>
+</view>

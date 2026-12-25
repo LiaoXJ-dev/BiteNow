@@ -1,0 +1,10 @@
+<view class="card-item" bindtap="goDetail">
+  <image class="card-img" src="{{cateItem.image}}" mode="aspectFill"></image>
+  <view class="card-body">
+    <view class="card-title">{{cateItem.name}}</view>
+    <view class="card-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+    <view class="price-row">
+      <text class="price">¥{{cateItem.price}}</text>
+    </view>
+  </view>
+</view>
