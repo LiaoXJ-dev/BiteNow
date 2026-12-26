@@ -21,7 +21,9 @@ public class ChatController {
     @PostMapping(value = "/AIChat")
     @Operation(summary = "ai对话模块")
     public String chat(@RequestBody ChatForm chatForm){
+        System.out.println("提问"+chatForm.toString());
         String answer = chatAssistant.chat(chatForm.getMemoryId(),chatForm.getMessage());
+        System.out.println("答复"+answer);
         return answer;
     }
 

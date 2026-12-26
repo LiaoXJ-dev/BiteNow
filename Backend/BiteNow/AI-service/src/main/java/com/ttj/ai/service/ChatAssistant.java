@@ -14,14 +14,14 @@ import static dev.langchain4j.service.spring.AiServiceWiringMode.EXPLICIT;
         wiringMode = EXPLICIT,
         chatModel = "ollamaChatModel",
         chatMemoryProvider = "chatMemoryProvider",
-        tools = "aiTools",  // 配置工具
+        tools = "aiTools", // 配置工具
         contentRetriever = "contentRetriever"
 
 )
 public interface ChatAssistant extends ChatMemoryAccess {
 
     // 给ai设定角色
-    @SystemMessage("你是AI小助手，可以进行智能操作")
+    @SystemMessage(fromResource = "prompt/system-base.txt")
     String chat(@MemoryId int memoryId, @UserMessage String userMessage);
 
 }
