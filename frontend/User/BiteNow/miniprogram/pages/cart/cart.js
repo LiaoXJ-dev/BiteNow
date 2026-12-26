@@ -116,12 +116,14 @@ onShow() {
   },
 
   async batchDel(ids) {
+    console.log(ids)
     try {
-      await instance.post("/cart/delete", { ids });
+      await instance.DELETE("/cart/delete",  ids );
       const cartList = this.data.cartList.filter(item => !ids.includes(item.id));
       this.setData({ cartList });
       this.calc();
       wx.showToast({ title: "删除成功", icon: "success" });
+      cartApi.getCartCount()
     } catch (err) {
       wx.showToast({ title: "删除失败", icon: "none" });
     }

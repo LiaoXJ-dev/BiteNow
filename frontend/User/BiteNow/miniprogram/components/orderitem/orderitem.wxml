@@ -31,7 +31,7 @@
   <view class="btn-row">
     <view class="btn-wrap">
       <button class="btn-normal">领神券</button>
-      <button class="btn-normal"></button>
+      <button class="btn-normal">申请售后</button>
       <button class="btn-primary">再来一单</button>
     </view>
   </view>

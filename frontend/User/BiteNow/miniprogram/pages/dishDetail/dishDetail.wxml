@@ -12,21 +12,21 @@
 
       <view class="info-list">
         <view class="row">
-          <text class="label">分类ID：</text>
+          <text class="label">分类：减脂</text>
           <text class="value">{{dish.category_id}}</text>
         </view>
 
         <view class="row">
-          <text class="label">状态：</text>
-          <text class="value status {{dish.status == 1 ? 'on' : 'off'}}">
+          <text class="label">状态：在售</text>
+          <!-- <text class="value status {{dish.status == 1 ? 'on' : 'off'}}">
             {{dish.status == 1 ? '在售' : '已下架'}}
-          </text>
+          </text> -->
         </view>
 
-        <view class="row">
+        <!-- <view class="row">
           <text class="label">创建时间：</text>
           <text class="value">{{dish.create_time}}</text>
-        </view>
+        </view> -->
       </view>
     </view>
 

@@ -1,9 +1,9 @@
 <view class="box">
   <!-- 顶部头部（带返回箭头 + 渐变） -->
   <view class="head">
-    <view class="back-btn" bindtap="goBack">
+    <!-- <view class="back-btn" bindtap="goBack">
       <text>&lt;</text>
-    </view>
+    </view> -->
     <image src="../../static/ai.png" class="avatar"></image>
     <text class="title">小青</text>
   </view>

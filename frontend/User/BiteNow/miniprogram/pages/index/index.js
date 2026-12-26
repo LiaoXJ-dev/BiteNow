@@ -3,17 +3,21 @@ import categroyApi from "../../api/dish/category"
 
 const app = getApp()
 Page({
+  data:{
+
+    categoryList: []  
+
+},
     /**
    * 生命周期函数--监听页面加载 
    */
     onLoad(options) {
         this.init()
   }, 
-data:{
+  onShow(){
+      this.getCartCount()
+  },
 
-    categoryList: []  
-
-},
 
 //  页面初始化
  async init(){
@@ -24,6 +28,10 @@ data:{
   this.setData({
     categoryList: categoryList
   })
+},
+
+ getCartCount(){
+  cartApi.getCartCount()
 }
 
 

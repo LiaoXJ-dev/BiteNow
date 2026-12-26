@@ -33,13 +33,14 @@ public interface CatMapper extends BaseMapper<Cart> {
 
     @Update("update cart set num = num-1 where dish_id =#{id}")
     void updateNum_min(Long id);
-    @Select("SELECT SUM(num) AS totalCount, SUM(num * price) AS totalPrice \n" +
-            "FROM cart \n" +
+    @Select("SELECT IFNULL(SUM(num), 0) AS totalCount, " +
+            "IFNULL(SUM(num * price), 0) AS totalPrice " +
+            "FROM cart " +
             "WHERE user_id = #{id}")
     CartSummaryVo getCount(Long id);
 
 
-        /**
+    /**
          * 根据 userId + 一批 dishId 查询购物车
          */
         @Select("<script>" +

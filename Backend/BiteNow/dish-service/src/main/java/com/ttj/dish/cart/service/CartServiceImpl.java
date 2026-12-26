@@ -110,6 +110,9 @@ public class CartServiceImpl extends ServiceImpl<CatMapper, Cart> implements Car
     public CartSummaryVo getCount() {
         Long userId = UserContext.getUser();
         CartSummaryVo cartSummary = catMapper.getCount(userId);
+        if (cartSummary == null){
+
+        }
         return cartSummary;
     }
 

@@ -1,4 +1,5 @@
 import instance from "../../utils/request";
+import cartApi from "../../api/dish/cart";
 
 
 Page({
@@ -49,7 +50,7 @@ Page({
     const res =  await instance.POST("/pay/pay",param)
 
     if(res.data.code === 1){
-
+      cartApi.getCartCount()
       wx.showToast({
         title: "支付成功",
         icon: "success",
